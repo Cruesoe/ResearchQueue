@@ -7,8 +7,7 @@ using Verse;
 namespace ResearchQueue.Patches
 {
     // Refreshes on the next tick so the freed slot is refilled and new unlocks are queued.
-    // With Node Research, its "auto open menu on finish" is off for the call (restored in the finalizer), so the tab stays shut.
-    // Unless "Show a pop-up when research finishes" is on, the game's completion pop-up becomes a message, since the queue starts the next project itself.
+    // Keeps Node Research's tab shut and, unless "Show a pop-up when research finishes" is on, shows a message instead of the completion pop-up
     [HarmonyPatch(typeof(ResearchManager), nameof(ResearchManager.FinishProject))]
     public static class Patch_ResearchManager_FinishProject
     {
