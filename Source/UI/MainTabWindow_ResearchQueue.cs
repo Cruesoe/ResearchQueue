@@ -10,8 +10,7 @@ using Verse.Sound;
 
 namespace ResearchQueue.UI
 {
-    // Replaces the Research tab. It subclasses the vanilla window because the game casts the tab window to it
-    // (alerts, the void monolith, the entity codex, info card links); those calls set CurTab or selectedProject, which this window follows.
+    // Subclasses the vanilla window because the game casts the Research tab to it; CurTab and selectedProject set that way are followed.
     [StaticConstructorOnStartup]
     public sealed partial class MainTabWindow_ResearchQueue : MainTabWindow_Research
     {
@@ -103,12 +102,10 @@ namespace ResearchQueue.UI
             RebuildIfNeeded(tracker);
             DrawToolbar(new Rect(content.x, content.y, content.width, 30f));
 
-            // Queue | details; the details split into Unlocks and Leads to side by side when there is room, otherwise stack.
             float top = content.y + 42f, height = content.height - 42f;
             bool split = content.width - DetailsWidth - LeadsToWidth - ColumnGap * 2f >= MinQueueWidth;
             float detailsWidth = split ? DetailsWidth + ColumnGap + LeadsToWidth : Mathf.Clamp(content.width * 0.33f, 270f, 400f);
             Rect left = new Rect(content.x, top, content.width - detailsWidth - ColumnGap, height);
-            // The details panel starts at the line under Current research, level with the queue.
             float panelTop = top + ColumnContentTop + ResearchCard.Height + 14f;
             Rect details = new Rect(left.xMax + ColumnGap, panelTop, detailsWidth, left.yMax - panelTop);
             DrawTimings(new Rect(details.x, top, details.width, ColumnContentTop + ResearchCard.Height));
@@ -190,7 +187,6 @@ namespace ResearchQueue.UI
             TabDrawer.DrawTabs(content, systemTabs);
         }
 
-        // Each tab counts its current and queued projects, and greys out when it has none.
         private void UpdateTabLabels(ResearchQueueWorldComponent tracker)
         {
             for (int i = 0; i < systemTabs.Count && i < ResearchCatalog.Systems.Count; i++)
@@ -213,7 +209,6 @@ namespace ResearchQueue.UI
             if (Widgets.ButtonText(toggle, label)) SetSnoozedView(!showingSnoozed);
             TooltipHandler.TipRegion(toggle, (showingSnoozed ? "ResearchQueue_ShowQueueTip" : "ResearchQueue_ShowSnoozedTip").Translate());
 
-            // Right to left: settings, the vanilla tree, then Node Research when it is loaded.
             Rect button = new Rect(rect.xMax - 28f, rect.y + 1f, 28f, 28f);
             if (Widgets.ButtonImage(button, SettingsIcon, Color.white, GenUI.MouseoverColor, true, "ResearchQueue_SettingsTip".Translate()))
             {
@@ -369,12 +364,12 @@ namespace ResearchQueue.UI
             return ResearchRequirements.CanStart(project) || Find.ResearchManager.IsCurrentProject(project) ? null : ResearchRequirements.BlockReason(project);
         }
 
-        // Current research sits in its own section, divided from the queue below; returns where the queue starts.
+        // Returns where the queue starts.
         private float DrawCurrent(Rect left, ResearchQueueWorldComponent tracker)
         {
             ColumnTitle(left, "ResearchQueue_Current".Translate());
             Rect row = new Rect(left.x, left.y + ColumnContentTop, left.width - ResearchCard.ScrollReserve, ResearchCard.Height);
-            // Dev mode only, as vanilla's "Debug: Finish now": completes the current project; the queue then starts the next.
+            // Dev mode only, like vanilla's "Debug: Finish now".
             if (Prefs.DevMode && currentRow != null)
             {
                 Rect finish = new Rect(row.xMax - 140f, left.y + (ColumnTitleHeight - 28f) / 2f, 140f, 28f);
@@ -406,7 +401,6 @@ namespace ResearchQueue.UI
             Text.Anchor = TextAnchor.UpperLeft;
         }
 
-        // Shared title at the top of each column; each column's content starts ColumnContentTop below it.
         private static void ColumnTitle(Rect column, string text)
         {
             Text.Font = GameFont.Medium;
@@ -477,7 +471,6 @@ namespace ResearchQueue.UI
             tracker.MoveVisible(state, rowIds, from, boundary);
         }
 
-        // Every card, current research included, starts after the position column so they line up.
         private static Rect CardRect(Rect row) => new Rect(row.x + NumberWidth, row.y, Mathf.Max(260f, row.width - NumberWidth), row.height);
 
         private void DrawRow(Rect rect, QueueRow row, ResearchQueueWorldComponent tracker)

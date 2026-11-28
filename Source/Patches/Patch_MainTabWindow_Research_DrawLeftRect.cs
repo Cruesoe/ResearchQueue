@@ -6,7 +6,6 @@ using Verse;
 
 namespace ResearchQueue.Patches
 {
-    // A button in the top right of the vanilla tree's info pane that returns to Research Queue.
     [HarmonyPatch(typeof(MainTabWindow_Research), "DrawLeftRect")]
     public static class Patch_MainTabWindow_Research_DrawLeftRect
     {

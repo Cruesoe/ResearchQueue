@@ -8,7 +8,6 @@ using Verse;
 
 namespace ResearchQueue.UI
 {
-    // The timings panel above the details: research speed, current project, queue and all remaining research.
     public sealed partial class MainTabWindow_ResearchQueue
     {
         private const float TimingsWideWidth = 560f;
@@ -93,7 +92,6 @@ namespace ResearchQueue.UI
             return GenDate.DateShortStringAt(ticks, Find.WorldGrid.LongLatOf(map.Tile));
         }
 
-        // Equal tiles split by dividers, each a gray label over its value, the pair centered in the tile.
         private void DrawTimings(Rect rect)
         {
             Widgets.DrawMenuSection(rect);

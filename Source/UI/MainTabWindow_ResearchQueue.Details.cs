@@ -9,7 +9,6 @@ using Verse.Sound;
 
 namespace ResearchQueue.UI
 {
-    // The selected project's panel.
     public sealed partial class MainTabWindow_ResearchQueue
     {
         private const float PanelPadding = 12f;
@@ -39,7 +38,7 @@ namespace ResearchQueue.UI
         private float infoHeight = 24f;
         private readonly List<DetailsAction> detailsActions = new List<DetailsAction>();
 
-        // An icon action worked out once per refresh; Tip already holds the label, explanation and any disabled reason.
+        // Worked out once per refresh; Tip holds the label, explanation and any disabled reason.
         private readonly struct DetailsAction
         {
             public readonly Texture2D Icon;
@@ -54,8 +53,6 @@ namespace ResearchQueue.UI
             }
         }
 
-        // The project's title, info line and description head the panel, then Unlocks and Leads to,
-        // side by side when split, otherwise stacked in one scrolling list.
         private void DrawDetails(Rect rect, ResearchQueueWorldComponent tracker, bool split)
         {
             ResearchProjectDef? project = selectedProject;
@@ -77,7 +74,6 @@ namespace ResearchQueue.UI
                 detailsLeadsTo.Sort(ResearchCatalog.ByEra);
             }
 
-            // A framed panel: title with icon actions at its right, then one gray line: tag, cost and estimate.
             Widgets.DrawMenuSection(rect);
             Rect inner = rect.ContractedBy(PanelPadding);
             float contentWidth = inner.width - ResearchCard.ScrollReserve;
@@ -89,7 +85,6 @@ namespace ResearchQueue.UI
                 descriptionHeight = DescriptionHeight(contentWidth, project);
                 infoHeight = Mathf.Max(24f, Text.CalcHeight(detailsInfo, contentWidth));
             }
-            // The info line wraps when the panel is narrow.
             Rect info = new Rect(inner.x, inner.y + ColumnTitleHeight, contentWidth, infoHeight);
             Widgets.Label(info, detailsInfo);
             if (unestimated.Contains(project) && !tracker.IsExcluded(project))
@@ -101,7 +96,6 @@ namespace ResearchQueue.UI
             Widgets.BeginScrollView(textOut, ref descriptionScroll, new Rect(0f, 0f, contentWidth, descriptionHeight));
             try { DrawDescription(contentWidth, 0f, project); }
             finally { Widgets.EndScrollView(); }
-            // Dividers like the queue column's: under the header, and between Unlocks and Leads to.
             float divider = textOut.yMax + 10f;
             Widgets.DrawLineHorizontal(inner.x, divider, inner.width - ResearchCard.ScrollReserve, DividerColor);
             Rect lists = new Rect(inner.x, divider + 10f, inner.width, inner.yMax - divider - 10f);
@@ -157,7 +151,6 @@ namespace ResearchQueue.UI
             return MakeRow(project, 0, blocked, status, blocked);
         }
 
-        // Gold tag, then cost, own time and estimate in gray, separated by dots; a blocked or snoozed status is red.
         private string InfoLine(QueueRow row)
         {
             List<string> parts = new List<string>();
@@ -179,7 +172,6 @@ namespace ResearchQueue.UI
             return height;
         }
 
-        // Description and any block reason; cost and estimate are on the info line above.
         private float DrawDescription(float width, float y, ResearchProjectDef project)
         {
             if (!project.description.NullOrEmpty()) y = Paragraph(width, y, project.description);
@@ -219,7 +211,6 @@ namespace ResearchQueue.UI
             }
         }
 
-        // Small icon buttons right of the title, listed right to left: Snooze, Move to top, Research now; or Restore for an excluded project.
         private void BuildActions(ResearchProjectDef project, ResearchQueueWorldComponent tracker)
         {
             detailsActions.Clear();
@@ -247,7 +238,6 @@ namespace ResearchQueue.UI
                 nowReason == null, nowReason, () => tracker.ResearchNow(project)));
         }
 
-        // White like the settings cog, highlighting on hover. Disabled: faint and inert.
         private void DrawActions(Rect rect)
         {
             Rect button = new Rect(rect.xMax - ActionIconSize, rect.center.y - ActionIconSize / 2f, ActionIconSize, ActionIconSize);
@@ -272,7 +262,7 @@ namespace ResearchQueue.UI
             return y + height + 10f;
         }
 
-        // Unfinished projects this one is a prerequisite for, as small cards grouped by era; clicking one selects it, switching queue or view as needed.
+        // Clicking a card selects it, switching queue or view as needed.
         private float DrawLeadsTo(float width, float y, ResearchProjectDef selected)
         {
             for (int i = 0; i < detailsLeadsTo.Count; i++)

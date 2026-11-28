@@ -9,8 +9,7 @@ using Verse;
 
 namespace ResearchQueue.Patches
 {
-    // Adds a Research Queue button to Node Research's graph controls, after its vanilla-menu button.
-    // Patched by hand because Node's window type exists only when Node Research is loaded.
+    // Patched by hand because Node Research's window type exists only when it's loaded.
     [StaticConstructorOnStartup]
     public static class Patch_MainTabWindow_BetterResearch_DrawGraphControls
     {

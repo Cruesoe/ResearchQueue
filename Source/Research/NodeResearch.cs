@@ -71,8 +71,7 @@ namespace ResearchQueue.Research
             return hideFutureErasCached && player != null && project.techLevel > player.def.techLevel;
         }
 
-        // Node opens the Research tab after each finished project when "auto open menu on finish" is on; the queue already
-        // starts the next project, so the setting is switched off around FinishProject. Returns the value to put back.
+        // Switches off Node's "auto open menu on finish" around FinishProject; returns the value to restore.
         public static bool? SuppressAutoOpen()
         {
             if (!Active) return null;

@@ -33,7 +33,6 @@ namespace ResearchQueue.Core
             }
         }
 
-        // Adds root and everything that depends on it, directly or indirectly.
         public static void AddWithDependents<T>(HashSet<T> result, T root, Func<T, IReadOnlyList<T>> dependents)
         {
             if (!result.Add(root)) return;

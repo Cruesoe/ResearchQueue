@@ -8,11 +8,9 @@ using Verse;
 
 namespace ResearchQueue.State
 {
-    // Keeps every research system's queue current and starts its next project when the slot is free.
     public sealed class ResearchQueueWorldComponent : WorldComponent
     {
-        // Finishing, snoozing and restoring refresh at once; polling only catches other unlocks (benches, techprints, eras).
-        // Hourly while standard research runs, faster while its slot is empty so new unlocks start promptly.
+        // Finishing, snoozing and restoring refresh at once; polling (hourly, faster while the slot is empty) catches other unlocks.
         private const int BusyRefreshInterval = GenDate.TicksPerHour;
         private const int IdleRefreshInterval = 250;
 
@@ -211,7 +209,7 @@ namespace ResearchQueue.State
             Revision++;
         }
 
-        // Unfinished projects, queued or not, that snoozing this one would also exclude; by era, then cost, like the queue.
+        // Unfinished projects, queued or not, that snoozing this one would also exclude.
         public List<ResearchProjectDef> BlockedDependents(ResearchProjectDef project)
         {
             HashSet<ResearchProjectDef> affected = new HashSet<ResearchProjectDef>();

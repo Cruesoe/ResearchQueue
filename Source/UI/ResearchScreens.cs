@@ -9,8 +9,7 @@ using Verse.Sound;
 
 namespace ResearchQueue.UI
 {
-    // Switches between this window and the vanilla or Node Research trees, which open as plain windows for browsing.
-    // The Research tab itself always stays Research Queue, so the button and F6 come back here.
+    // The Research tab itself stays Research Queue, so its button and F6 come back here.
     [StaticConstructorOnStartup]
     public static class ResearchScreens
     {

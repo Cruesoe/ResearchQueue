@@ -11,7 +11,6 @@ namespace ResearchQueue.UI
     {
         public const float Height = 48f;
         public const float StatusWidth = 170f;
-        // Scroll bar width plus a gap, so content never touches the bar.
         public const float ScrollReserve = 24f;
 
         public static readonly Color TextColor = new Color(0.95f, 0.95f, 0.95f);
@@ -35,7 +34,6 @@ namespace ResearchQueue.UI
             }
         }
 
-        // Undiscovered Anomaly projects use vanilla's hidden research color.
         public static Color CardColor(ResearchProjectDef project) => ResearchCatalog.Masked(project) ? TexUI.HiddenResearchColor : ColorFor(project);
 
         public static string Cost(ResearchProjectDef project) => project.ProgressApparent > 0f
@@ -110,11 +108,9 @@ namespace ResearchQueue.UI
             GUI.color = oldColor;
         }
 
-        // Space above card i of an era-sorted list: wider where a new era starts.
         public static float GapBefore(IReadOnlyList<ResearchProjectDef> projects, int i) =>
             projects[i].techLevel != projects[i - 1].techLevel ? 14f : 4f;
 
-        // Icon and name with its tag below, for lists of related projects.
         public static void DrawCompact(Rect rect, ResearchProjectDef project, bool highlight)
         {
             Color oldColor = GUI.color;

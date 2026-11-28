@@ -7,8 +7,7 @@ using Verse;
 
 namespace ResearchQueue.Research
 {
-    // Optional Medieval Overhaul support; inert without it. Its schematic check caches one answer for every project for 250 ticks,
-    // so checking many projects in a row gives them all the first one's answer. The cache is cleared whenever CanStartNow moves to another schematic project.
+    // Optional Medieval Overhaul support, inert without it; its schematic check caches one answer for all projects for 250 ticks, so the cache is cleared between projects.
     [StaticConstructorOnStartup]
     public static class MedievalOverhaul
     {

@@ -7,7 +7,6 @@ using Verse;
 
 namespace ResearchQueue.UI
 {
-    // Vanilla confirmation size, listing the projects a snooze would block as cards; Enter confirms, Escape goes back.
     public sealed class Dialog_ConfirmSnooze : Window
     {
         private const float Width = 640f;
@@ -28,7 +27,6 @@ namespace ResearchQueue.UI
             this.blocked = blocked;
             this.onConfirm = onConfirm;
             body = "ResearchQueue_ConfirmSnooze".Translate();
-            // Projects arrive sorted by era; each new era starts after a wider gap.
             cardY = new float[blocked.Count];
             float next = 0f;
             for (int i = 0; i < blocked.Count; i++)

@@ -52,7 +52,6 @@ namespace ResearchQueue.Research
         public static string ProjectLabel(ResearchProjectDef project) =>
             Masked(project) ? "(" + "UnknownResearch".Translate() + ")" : Label(project);
 
-        // Era, then cost: the queue's order, for lists of related projects.
         public static int ByEra(ResearchProjectDef a, ResearchProjectDef b) =>
             a.techLevel != b.techLevel ? a.techLevel.CompareTo(b.techLevel) : a.CostApparent.CompareTo(b.CostApparent);
 

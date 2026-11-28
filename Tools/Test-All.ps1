@@ -1,4 +1,4 @@
-# Checks run by Deploy-Mod before deploying: offline queue checks, translation keys, keyed XML whitespace, textures, no tiny fonts, metadata.
+# Checks offline queue rules, translation keys, keyed XML whitespace, textures, tiny fonts and metadata.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $failures = New-Object System.Collections.Generic.List[string]
