@@ -13,7 +13,7 @@ namespace ResearchQueue
         {
             Instance = this;
             Settings = GetSettings<ResearchQueueSettings>();
-            new Harmony("cruesoe.researchqueue").PatchAll();
+            new Harmony("cruesoe.researchqueue").PatchAll(typeof(ResearchQueueMod).Assembly);
         }
 
         public override string SettingsCategory() => "ResearchQueue_SettingsCategory".Translate();
