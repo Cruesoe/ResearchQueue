@@ -32,3 +32,6 @@ I made this with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=372
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3715276023]Research: Auto[/url]: not compatible, because it also chooses what to research.
 [*]Safe to add to an existing save.
 [/list]
+
+[h2]Discord[/h2]
+Questions, bug reports and suggestions are welcome on [url=https://discord.gg/3Sfwq5C7np]Discord[/url].
